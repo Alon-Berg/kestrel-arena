@@ -5,12 +5,12 @@ import re
 import sys
 import threading
 
-# CCRL-Blitz-style estimates, 1 thread. Three are direct measurements against the 100 roster engines (5 s + 0.1 s, one thread, one laptop): Kestrel 4.2 scored 80.5 of 200 in the full replay of 2026-11-22
-# = 3594 (bootstrap 95 % 3575-3616), Kestrel 5.0 scored 102.0 of 200 on 2026-11-27 = 3648 (3630-3668) and Kestrel 5.2 scored 186.0 of 400 in two samples on 2026-11-30 (92.5 and 93.5 of 200) = 3626 (3612-3640).
-# The 5.2 figure is 22 below the single 5.0 sample (the intervals overlap by 10); in 13,000 games 5.2 beat 5.1, which plays like 5.0, by +7.4 +/- 2.7, but against these engines that gain did not show up, and whether the 5.0
-# sample was a lucky one is not settled (5.0 was measured once). The older versions are 4.2 minus the gains measured in games between the versions (4.2: +6.7 over 4.1; 4.1 has the same search as 4.0; 4.0: +29.9 over 3.2);
-# a gain against the previous version need not be the gain against other engines (the chain 3.2 -> 4.2 gave 3618, 24 more than the direct measure of 4.2). Estimates, not ratings.
-KESTREL_ELO = {"3.2": 3557, "4.0": 3587, "4.1": 3587, "4.2": 3594, "5.0": 3648, "5.2": 3626}
+# CCRL-Blitz-style estimates, 1 thread. Three are direct measurements against the 100 roster engines (5 s + 0.1 s, one thread, one laptop, from the start position without a book): Kestrel 4.2 scored 80.5 of 200 in the full replay
+# of 2026-11-22 = 3594 (bootstrap 95 % 3575-3616); Kestrel 5.0 scored 204.5 of 400 in two samples (2026-11-27 and 2026-11-30: 102.0 and 102.5 of 200) = 3649 (3634-3663); Kestrel 5.2 scored 186.0 of 400 in two samples (2026-11-30:
+# 92.5 and 93.5) = 3626 (3612-3640). The 5.2 figure is 23 below 5.0's (about 2.2 standard errors), almost all as Black: from the start position 5.0 answers 1.e4 with 1...e5, 5.2 with 1...c5 or 1...e6. In 13,000 games with varied openings
+# 5.2 beat 5.1, which plays like 5.0, by +7.4 +/- 2.7, so the gap may be that opening choice and not strength (not tested with varied openings). The older versions are 4.2 minus the gains measured in games between the versions
+# (4.2: +6.7 over 4.1; 4.1 has the same search as 4.0; 4.0: +29.9 over 3.2); a gain against the previous version need not be the gain against other engines (the chain 3.2 -> 4.2 gave 3618, 24 more than the direct measure of 4.2). Estimates, not ratings.
+KESTREL_ELO = {"3.2": 3557, "4.0": 3587, "4.1": 3587, "4.2": 3594, "5.0": 3649, "5.2": 3626}
 VARIANT_RANK = {"avx2": 3, "sse42": 2, "generic": 1}
 
 

@@ -5,11 +5,12 @@ import re
 import sys
 import threading
 
-# CCRL-Blitz-style estimates, 1 thread. Two are direct measurements against the 100 roster engines (5 s + 0.1 s, one thread, one laptop): Kestrel 4.2 scored 80.5 of 200 in the full replay of 2026-11-22
-# = 3594 (bootstrap 95 % 3575-3616) and Kestrel 5.0 scored 102.0 of 200 on 2026-11-27 = 3648 (3630-3668). The older versions are 4.2 minus the gains measured in games between the versions
-# (4.2: +6.7 over 4.1; 4.1 has the same search as 4.0; 4.0: +29.9 over 3.2); a gain against the previous version need not be the gain against other engines (the chain 3.2 -> 4.2 gave 3618, 24 more
-# than the direct measure of 4.2). Estimates, not ratings.
-KESTREL_ELO = {"3.2": 3557, "4.0": 3587, "4.1": 3587, "4.2": 3594, "5.0": 3648}
+# CCRL-Blitz-style estimates, 1 thread. Three are direct measurements against the 100 roster engines (5 s + 0.1 s, one thread, one laptop): Kestrel 4.2 scored 80.5 of 200 in the full replay of 2026-11-22
+# = 3594 (bootstrap 95 % 3575-3616), Kestrel 5.0 scored 102.0 of 200 on 2026-11-27 = 3648 (3630-3668) and Kestrel 5.2 scored 92.5 of 200 on 2026-11-30 = 3624 (3603-3644). The 5.2 sample is 24 below the 5.0
+# one: two samples of 200 games can differ that much by chance (in 13,000 games 5.2 beat 5.1, which plays like 5.0, by +7.4 +/- 2.7), and one sample is all there is for each. The older versions are 4.2 minus
+# the gains measured in games between the versions (4.2: +6.7 over 4.1; 4.1 has the same search as 4.0; 4.0: +29.9 over 3.2); a gain against the previous version need not be the gain against other engines
+# (the chain 3.2 -> 4.2 gave 3618, 24 more than the direct measure of 4.2). Estimates, not ratings.
+KESTREL_ELO = {"3.2": 3557, "4.0": 3587, "4.1": 3587, "4.2": 3594, "5.0": 3648, "5.2": 3624}
 VARIANT_RANK = {"avx2": 3, "sse42": 2, "generic": 1}
 
 

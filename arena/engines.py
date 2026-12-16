@@ -5,13 +5,16 @@ import re
 import sys
 import threading
 
-# CCRL-Blitz-style estimates, 1 thread. Three are direct measurements against the 100 roster engines (5 s + 0.1 s, one thread, one laptop, from the start position without a book): Kestrel 4.2 scored 80.5 of 200 in the full replay
+# CCRL-Blitz-style estimates, 1 thread. Four are direct measurements against the 100 roster engines (one thread, one laptop; the first three at 5 s + 0.1 s, from the start position without a book): Kestrel 4.2 scored 80.5 of 200 in the full replay
 # of 2026-11-22 = 3594 (bootstrap 95 % 3575-3616); Kestrel 5.0 scored 204.5 of 400 in two samples (2026-11-27 and 2026-11-30: 102.0 and 102.5 of 200) = 3649 (3634-3663); Kestrel 5.2 scored 186.0 of 400 in two samples (2026-11-30:
 # 92.5 and 93.5) = 3626 (3612-3640). The 5.2 figure is 23 below 5.0's (about 2.2 standard errors), almost all as Black: from the start position 5.0 answers 1.e4 with 1...e5, 5.2 with 1...c5 or 1...e6. Played again with the SAME varied
 # opening for both versions (one balanced position per opponent, 200 games each, 2026-11-30), 5.0 scored 93.0 and 5.2 93.5 of 200 (3626 and 3627, difference +1 Elo, 95 % -23 to +25), so the gap is probably that opening choice and not
 # strength (not proven). In 13,000 games with varied openings 5.2 beat 5.1, which plays like 5.0, by +7.4 +/- 2.7. The older versions are 4.2 minus the gains measured in games between the versions
 # (4.2: +6.7 over 4.1; 4.1 has the same search as 4.0; 4.0: +29.9 over 3.2); a gain against the previous version need not be the gain against other engines (the chain 3.2 -> 4.2 gave 3618, 24 more than the direct measure of 4.2). Estimates, not ratings.
-KESTREL_ELO = {"3.2": 3557, "4.0": 3587, "4.1": 3587, "4.2": 3594, "5.0": 3649, "5.2": 3626}
+# Kestrel 6.0 scored 282 of 600 in three passes (2 games against each of the 100 roster engines per pass; 2026-12-15 and 2026-12-16) at 2 min + 1 s per game, one balanced opening position per opponent, against the roster of
+# the wave of 2026-12-14 = 3643 (3633-3654); the same test gave 5.3 (the program of 5.2 with a new network) 3628, so 6.0 is 15.5 ahead of it (95 % +3.8 to +28.0). That figure sits on the scale of that test, not exactly on the
+# scale of the three older ones. The match against 5.3 itself (24,000 games, 3 s + 0.03 s) gave +4.7 +/- 2.0.
+KESTREL_ELO = {"3.2": 3557, "4.0": 3587, "4.1": 3587, "4.2": 3594, "5.0": 3649, "5.2": 3626, "6.0": 3643}
 VARIANT_RANK = {"avx2": 3, "sse42": 2, "generic": 1}
 
 

@@ -18,7 +18,7 @@ from .play import AnalysisSession, PlaySession, apply_move, legal_info
 from .tournament import TournamentManager, normalize_tc
 from .uci import EngineError, UciEngine, probe_engine
 
-VERSION = "1.1"
+VERSION = "1.1.1"
 
 
 class ApiError(Exception):

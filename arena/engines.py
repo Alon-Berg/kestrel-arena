@@ -14,9 +14,11 @@ import threading
 # Kestrel 6.0 scored 282 of 600 in three passes (2 games against each of the 100 roster engines per pass; 2026-12-15 and 2026-12-16) at 2 min + 1 s per game, one balanced opening position per opponent, against the roster of
 # the wave of 2026-12-14 = 3643 (3633-3654); the same test gave 5.3 (the program of 5.2 with a new network) 3628, so 6.0 is 15.5 ahead of it (95 % +3.8 to +28.0). That figure sits on the scale of that test, not exactly on the
 # scale of the three older ones. The match against 5.3 itself (24,000 games, 3 s + 0.03 s) gave +4.7 +/- 2.0.
+# Kestrel 5.3 is 5.2 with a new network (+7.1 +/- 3.0 over 5.2 in 11,000 games with real clocks, 3 s + 0.03 s and 5 s + 0.1 s). In the 2 min + 1 s test above, against the same roster, it scored 265.5 of 600
+# (39W 108L 453D) = 3628 (3618-3637); like the 6.0 figure that is on the scale of that test, not on the scale of the older entries.
 # Kestrel 6.0.1 is 6.0 with a fix for mating with a bare king (the same network; the search differs only where it reaches such an ending). In 4,000 games against 6.0 (20,000 nodes per move) it scored +0.8 +/- 1.6,
 # so its estimate is that of 6.0 plus one point (3644); it was not measured against the roster itself.
-KESTREL_ELO = {"3.2": 3557, "4.0": 3587, "4.1": 3587, "4.2": 3594, "5.0": 3649, "5.2": 3626, "6.0": 3643, "6.0.1": 3644}
+KESTREL_ELO = {"3.2": 3557, "4.0": 3587, "4.1": 3587, "4.2": 3594, "5.0": 3649, "5.2": 3626, "5.3": 3628, "6.0": 3643, "6.0.1": 3644}
 VARIANT_RANK = {"avx2": 3, "sse42": 2, "generic": 1}
 
 
